@@ -1,0 +1,49 @@
+{
+	"variants": {
+		"facing=north,open=closed": {
+			"model": "ivr:block/kcr_ticket_barrier_exit"
+		},
+		"facing=east,open=closed": {
+			"model": "ivr:block/kcr_ticket_barrier_exit",
+			"y": 90
+		},
+		"facing=south,open=closed": {
+			"model": "ivr:block/kcr_ticket_barrier_exit",
+			"y": 180
+		},
+		"facing=west,open=closed": {
+			"model": "ivr:block/kcr_ticket_barrier_exit",
+			"y": 270
+		},
+		"facing=north,open=open": {
+			"model": "ivr:block/kcr_ticket_barrier_exit"
+		},
+		"facing=east,open=open": {
+			"model": "ivr:block/kcr_ticket_barrier_exit",
+			"y": 90
+		},
+		"facing=south,open=open": {
+			"model": "ivr:block/kcr_ticket_barrier_exit",
+			"y": 180
+		},
+		"facing=west,open=open": {
+			"model": "ivr:block/kcr_ticket_barrier_exit",
+			"y": 270
+		},
+		"facing=north,open=open_concessionary": {
+			"model": "ivr:block/kcr_ticket_barrier_exit"
+		},
+		"facing=east,open=open_concessionary": {
+			"model": "ivr:block/kcr_ticket_barrier_exit",
+			"y": 90
+		},
+		"facing=south,open=open_concessionary": {
+			"model": "ivr:block/kcr_ticket_barrier_exit",
+			"y": 180
+		},
+		"facing=west,open=open_concessionary": {
+			"model": "ivr:block/kcr_ticket_barrier_exit",
+			"y": 270
+		}
+	}
+}

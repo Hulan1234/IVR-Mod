@@ -132,3 +132,6 @@ modrinth.properties
 /.gradle-*
 .tmp_*
 /TASK_STATE.md
+/.gradle-user/
+/scripts
+/.tmp/

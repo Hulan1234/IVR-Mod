@@ -53,6 +53,11 @@ subprojects {
         main {
             java.srcDirs = ['../../common/main/java', '../src/main/java', 'src/main/java']
             resources.srcDirs = ['../../common/main/resources', '../src/main/resources']
+            if (project.minecraft_version == '1.16.5') {
+                java.exclude '**/GenericModelPartCubeCacheMixin.java'
+            } else {
+                java.exclude '**/GenericModelPartLegacyCacheMixin.java'
+            }
         }
     }
 
@@ -68,6 +73,14 @@ subprojects {
         }
         filesMatching('META-INF/mods.toml') {
             expand(project.properties)
+        }
+        filesMatching('IVR.mixins.json') {
+            def cacheMixin = project.minecraft_version == '1.16.5'
+                ? 'GenericModelPartLegacyCacheMixin' : 'GenericModelPartCubeCacheMixin'
+            filter { line ->
+                if (line.contains('__FABRIC_1182_')) return ''
+                line.replace('__GENERIC_MODEL_PART_CACHE_MIXIN__', cacheMixin)
+            }
         }
     }
 

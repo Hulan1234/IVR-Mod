@@ -56,12 +56,34 @@ subprojects {
         filesMatching('pack.mcmeta') {
             expand(pack_format: packFormats[project.minecraft_version] ?: 8)
         }
+        filesMatching('IVR.mixins.json') {
+            def cacheMixin = project.minecraft_version == '1.16.5'
+                ? 'GenericModelPartLegacyCacheMixin' : 'GenericModelPartCubeCacheMixin'
+            def fabric1182 = project.minecraft_version == '1.18.2'
+            filter { line ->
+                if (line.contains('__FABRIC_1182_')) {
+                    if (!fabric1182) return ''
+                    return line
+                        .replace('__FABRIC_1182_TRAIN_GPU_BUFFER_MIXIN__', 'TrainGpuBufferSourceMixin')
+                        .replace('__FABRIC_1182_BE_BUFFER_SOURCE_OBSERVER_MIXIN__', 'Fabric1182BufferSourceObservationMixin')
+                        .replace('__FABRIC_1182_BE_BUFFER_BUILDER_OBSERVER_MIXIN__', 'Fabric1182BufferBuilderObserverMixin')
+                }
+                if (fabric1182 && line.contains('"BufferSourceBoundsMixin"')) return ''
+                if (fabric1182 && line.contains('__GENERIC_MODEL_PART_CACHE_MIXIN__')) return ''
+                line.replace('__GENERIC_MODEL_PART_CACHE_MIXIN__', cacheMixin)
+            }
+        }
     }
 
     sourceSets {
         main {
             java.srcDirs = ['../../common/main/java', '../src/main/java', 'src/main/java']
             resources.srcDirs = ['../../common/main/resources', '../src/main/resources', 'src/main/resources']
+            if (project.minecraft_version == '1.16.5') {
+                java.exclude '**/GenericModelPartCubeCacheMixin.java'
+            } else {
+                java.exclude '**/GenericModelPartLegacyCacheMixin.java'
+            }
         }
     }
 
